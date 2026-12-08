@@ -10,13 +10,13 @@
 
 ### 앱 (iOS, Expo Go)
 
-| 화면 | 내용 |
-| --- | --- |
-| 홈 | 배너, 명소 사진 선반(안 간 곳 먼저, 모은 곳 배지), 이번 주 일정 |
-| 캘린더 | 월 달력(일정 있는 날 점), 선택한 날 일정 |
-| 스탬프 | 카테고리 → 장소 목록, 모은 장소 표시 |
-| QR 스캔 | 탭 바의 별도 탭. 탭이 보일 때만 카메라를 켭니다 |
-| 마이 | 프로필 사진·이름 수정, 내 스탬프, 로그아웃·회원 탈퇴 |
+| 화면    | 내용                                                            |
+| ------- | --------------------------------------------------------------- |
+| 홈      | 배너, 명소 사진 선반(안 간 곳 먼저, 모은 곳 배지), 이번 주 일정 |
+| 캘린더  | 월 달력(일정 있는 날 점), 선택한 날 일정                        |
+| 스탬프  | 카테고리 → 장소 목록, 모은 장소 표시                            |
+| QR 스캔 | 탭 바의 별도 탭. 탭이 보일 때만 카메라를 켭니다                 |
+| 마이    | 프로필 사진·이름 수정, 내 스탬프, 로그아웃·회원 탈퇴            |
 
 ### 관리자 웹 (Next.js)
 
@@ -34,12 +34,12 @@
 
 ## 기술 스택
 
-| | |
-| --- | --- |
-| 모노레포 | pnpm 10, Turborepo, TypeScript, ESLint, Prettier |
-| 앱 | Expo SDK 58 (React Native 0.88, React 19.3), Expo Router, TanStack Query 5, Emotion, expo-glass-effect, expo-camera |
-| 관리자 웹 | Next.js 16 (App Router, Server Actions), React 19.2, Emotion |
-| 공용 패키지 | `@naju/theme`(디자인 토큰), `@naju/api-types`(OpenAPI 생성 타입) |
+|             |                                                                                                                     |
+| ----------- | ------------------------------------------------------------------------------------------------------------------- |
+| 모노레포    | pnpm 10, Turborepo, TypeScript, ESLint, Prettier                                                                    |
+| 앱          | Expo SDK 58 (React Native 0.88, React 19.3), Expo Router, TanStack Query 5, Emotion, expo-glass-effect, expo-camera |
+| 관리자 웹   | Next.js 16 (App Router, Server Actions), React 19.2, Emotion                                                        |
+| 공용 패키지 | `@naju/theme`(디자인 토큰), `@naju/api-types`(OpenAPI 생성 타입)                                                    |
 
 ```
 apps/
