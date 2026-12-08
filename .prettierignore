@@ -6,3 +6,4 @@ node_modules
 dist
 packages/api-types/src/schema.ts
 .claude
+expo-env.d.ts
