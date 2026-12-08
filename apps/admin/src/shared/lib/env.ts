@@ -7,4 +7,5 @@ const read = (name: string, value: string | undefined) => {
 
 export const env = {
   apiUrl: read('API_URL', process.env.API_URL),
+  isProduction: process.env.NODE_ENV === 'production',
 }
