@@ -1,12 +1,13 @@
 import 'server-only'
 
 import { cookies } from 'next/headers'
+import { notFound, redirect } from 'next/navigation'
 
 import type { Problem } from '@naju/api-types'
 
 import { env } from 'shared/lib/env'
 
-export const SESSION_COOKIE = 'naju_admin'
+import { SESSION_COOKIE } from './session'
 
 type Query = Record<string, string | number | boolean | undefined>
 
@@ -15,6 +16,7 @@ type Options = {
   query?: Query
   body?: unknown
   form?: FormData
+  redirectOnUnauthorized?: boolean
 }
 
 export type ApiResult<T> = { ok: true; data: T } | { ok: false; problem: Problem }
@@ -22,7 +24,7 @@ export type ApiResult<T> = { ok: true; data: T } | { ok: false; problem: Problem
 const toSearch = (query: Query = {}) => {
   const params = new URLSearchParams()
   Object.entries(query).forEach(([key, value]) => {
-    if (value !== undefined) params.set(key, String(value))
+    if (value !== undefined && value !== '') params.set(key, String(value))
   })
   const search = params.toString()
   return search ? `?${search}` : ''
@@ -41,10 +43,17 @@ export async function apiFetch<T>(path: string, options: Options = {}): Promise<
     cache: 'no-store',
   })
 
+  if (res.status === 401 && options.redirectOnUnauthorized !== false) redirect('/sign-in')
   if (res.ok) {
     const data = res.status === 204 ? undefined : await res.json()
     return { ok: true, data: data as T }
   }
   const problem = (await res.json().catch(() => null)) as Problem | null
   return { ok: false, problem: problem ?? { status: res.status, code: 'INTERNAL_ERROR' } }
+}
+
+export function orThrow<T>(result: ApiResult<T>): T {
+  if (result.ok) return result.data
+  if (result.problem.status === 404) notFound()
+  throw new Error(`API request failed: ${result.problem.code}`)
 }
