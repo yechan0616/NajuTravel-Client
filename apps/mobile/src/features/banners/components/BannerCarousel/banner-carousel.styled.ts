@@ -1,11 +1,14 @@
 import styled from '@emotion/native'
 import { Image } from 'expo-image'
 
-export const Scroll = styled.ScrollView(({ theme }) => ({
+export const Measure = styled.View({
+  alignSelf: 'stretch',
+})
+
+export const Scroll = styled.ScrollView({
   flexGrow: 0,
-  marginHorizontal: -theme.space[5],
-  paddingHorizontal: theme.space[5],
-}))
+  overflow: 'visible',
+})
 
 export const Item = styled.Pressable<{ $width: number }>(({ theme, $width }) => ({
   width: $width,

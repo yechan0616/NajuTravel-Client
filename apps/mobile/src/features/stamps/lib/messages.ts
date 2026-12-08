@@ -15,7 +15,6 @@ export const stampMessages = {
   collectedOn: (date: string) => `${date}에 모음`,
   scan: {
     open: 'QR 스캔',
-    tooltip: 'QR을 찍어 스탬프를 모아요',
     guide: '명소에 있는 스탬프 QR을 네모 안에 맞춰 주세요.',
     permissionTitle: '카메라 권한이 필요해요',
     permissionBody: '스탬프 QR을 찍으려면 카메라를 써야 해요.',

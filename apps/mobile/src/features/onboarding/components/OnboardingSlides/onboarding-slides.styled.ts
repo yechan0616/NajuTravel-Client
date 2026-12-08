@@ -3,6 +3,9 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 
 export const Wrapper = styled(SafeAreaView)(({ theme }) => ({
   flex: 1,
+  width: '100%',
+  maxWidth: theme.size.readable,
+  alignSelf: 'center',
   paddingHorizontal: theme.space[5],
   paddingBottom: theme.space[5],
   backgroundColor: theme.color.bg.base,

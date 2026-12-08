@@ -1,4 +1,5 @@
 const palette = {
+  black: '#000000',
   white: '#FFFFFF',
   gray50: '#F9F9FA',
   gray900: '#1C1D20',
@@ -35,6 +36,7 @@ export const lightColor = {
     subtle: palette.gray50,
     info: palette.blue50,
     fab: palette.indigo50,
+    camera: palette.black,
   },
   text: {
     primary: black(1),
@@ -68,6 +70,7 @@ export const darkColor: typeof lightColor = {
     subtle: palette.gray900,
     info: palette.blue950,
     fab: palette.indigo900,
+    camera: palette.black,
   },
   text: {
     primary: white(1),

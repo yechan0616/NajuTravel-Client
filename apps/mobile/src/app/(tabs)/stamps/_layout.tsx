@@ -1,22 +1,15 @@
-import { useTheme } from '@emotion/react'
 import { Stack } from 'expo-router'
 
 import { stampMessages } from 'features/stamps'
+import { useGlassStackOptions } from 'shared/lib/navigation'
 
 export default function StampsLayout() {
-  const theme = useTheme()
+  const options = useGlassStackOptions()
 
   return (
-    <Stack
-      screenOptions={{
-        headerStyle: { backgroundColor: theme.color.bg.base },
-        headerTintColor: theme.color.text.primary,
-        headerShadowVisible: false,
-        headerBackButtonDisplayMode: 'minimal',
-        contentStyle: { backgroundColor: theme.color.bg.base },
-      }}
-    >
+    <Stack screenOptions={options}>
       <Stack.Screen name='index' options={{ title: stampMessages.title }} />
+      <Stack.Screen name='[category]' options={{ headerLargeTitle: false }} />
     </Stack>
   )
 }

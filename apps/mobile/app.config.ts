@@ -5,7 +5,7 @@ const config: ExpoConfig = {
   slug: 'naju-travel',
   scheme: 'naju',
   version: '0.1.0',
-  orientation: 'portrait',
+  orientation: 'default',
   userInterfaceStyle: 'automatic',
   ios: {
     bundleIdentifier: 'app.yechan.naju',

@@ -1,77 +1,38 @@
 import { useTheme } from '@emotion/react'
-import { Tabs } from 'expo-router'
-import { CalendarBlank, House, Stamp, User, type IconProps } from 'phosphor-react-native'
-import type { ColorValue } from 'react-native'
+import { NativeTabs } from 'expo-router/native-tabs'
 
+import { stampMessages } from 'features/stamps'
 import { messages } from 'shared/lib/messages'
 
-type TabIconProps = {
-  icon: React.ComponentType<IconProps>
-  color: ColorValue
-  size: number
-  isFocused: boolean
-}
-
-function TabIcon({ icon: Icon, color, size, isFocused }: TabIconProps) {
-  return <Icon color={String(color)} size={size} weight={isFocused ? 'fill' : 'regular'} />
-}
-
+// Native UITabBar: iOS 26+ draws it with Liquid Glass and shrinks it while scrolling down.
 export default function TabsLayout() {
   const theme = useTheme()
 
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: theme.color.text.primary,
-        tabBarInactiveTintColor: theme.color.text.tertiary,
-        tabBarStyle: {
-          backgroundColor: theme.color.bg.base,
-          borderTopColor: theme.color.border.subtle,
-        },
-        headerStyle: { backgroundColor: theme.color.bg.base },
-        headerTintColor: theme.color.text.primary,
-        headerShadowVisible: false,
-        sceneStyle: { backgroundColor: theme.color.bg.base },
-      }}
-    >
-      <Tabs.Screen
-        name='index'
-        options={{
-          title: messages.tabs.home,
-          headerShown: false,
-          tabBarIcon: ({ color, size, focused }) => (
-            <TabIcon icon={House} color={color} size={size} isFocused={focused} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name='calendar'
-        options={{
-          title: messages.tabs.calendar,
-          tabBarIcon: ({ color, size, focused }) => (
-            <TabIcon icon={CalendarBlank} color={color} size={size} isFocused={focused} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name='stamps'
-        options={{
-          title: messages.tabs.stamps,
-          headerShown: false,
-          tabBarIcon: ({ color, size, focused }) => (
-            <TabIcon icon={Stamp} color={color} size={size} isFocused={focused} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name='my'
-        options={{
-          title: messages.tabs.my,
-          tabBarIcon: ({ color, size, focused }) => (
-            <TabIcon icon={User} color={color} size={size} isFocused={focused} />
-          ),
-        }}
-      />
-    </Tabs>
+    <NativeTabs minimizeBehavior='onScrollDown' tintColor={theme.color.brand.primary}>
+      <NativeTabs.Trigger name='index'>
+        <NativeTabs.Trigger.Label>{messages.tabs.home}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} md='home' />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name='calendar'>
+        <NativeTabs.Trigger.Label>{messages.tabs.calendar}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf='calendar' md='calendar_month' />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name='stamps'>
+        <NativeTabs.Trigger.Label>{messages.tabs.stamps}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf={{ default: 'seal', selected: 'seal.fill' }} md='approval' />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name='scan' prominent>
+        <NativeTabs.Trigger.Label>{stampMessages.scan.open}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf='qrcode.viewfinder' md='qr_code_scanner' />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name='my'>
+        <NativeTabs.Trigger.Label>{messages.tabs.my}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{ default: 'person.crop.circle', selected: 'person.crop.circle.fill' }}
+          md='account_circle'
+        />
+      </NativeTabs.Trigger>
+    </NativeTabs>
   )
 }

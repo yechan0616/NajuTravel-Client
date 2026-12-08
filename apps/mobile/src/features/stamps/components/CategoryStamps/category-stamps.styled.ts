@@ -1,11 +1,6 @@
 import styled from '@emotion/native'
 import { Image } from 'expo-image'
 
-export const List = styled.View(({ theme }) => ({
-  gap: theme.space[4],
-  padding: theme.space[5],
-}))
-
 export const Photo = styled(Image)(({ theme }) => ({
   alignSelf: 'stretch',
   aspectRatio: 16 / 9,

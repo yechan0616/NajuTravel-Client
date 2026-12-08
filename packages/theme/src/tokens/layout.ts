@@ -28,8 +28,15 @@ export const size = {
     lg: 64,
   },
   calendarDay: 36,
+  fab: 60,
+  readable: 520,
+  contentMax: 1040,
   adminSidebar: 240,
   adminContent: 1080,
+} as const
+
+export const breakpoint = {
+  wide: 600,
 } as const
 
 export const zIndex = {

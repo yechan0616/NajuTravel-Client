@@ -12,5 +12,8 @@ export const Scroll = styled.ScrollView({
 
 export const Content = styled.View(({ theme }) => ({
   flex: 1,
+  width: '100%',
+  maxWidth: theme.size.contentMax,
+  alignSelf: 'center',
   paddingBottom: theme.space[16],
 }))

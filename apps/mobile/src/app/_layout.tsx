@@ -37,7 +37,6 @@ function RootStack() {
       </Stack.Protected>
       <Stack.Protected guard={isSignedIn}>
         <Stack.Screen name='(tabs)' />
-        <Stack.Screen name='scan' options={{ presentation: 'fullScreenModal' }} />
       </Stack.Protected>
     </Stack>
   )

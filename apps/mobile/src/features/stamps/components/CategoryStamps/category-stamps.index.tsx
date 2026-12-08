@@ -2,6 +2,7 @@ import { useTheme } from '@emotion/react'
 import { SealCheck } from 'phosphor-react-native'
 
 import { Card } from 'shared/ui/Card/card.index'
+import { Grid } from 'shared/ui/Grid/grid.index'
 import { Empty, Failure, Loading } from 'shared/ui/StateView/state-view.index'
 import { Text } from 'shared/ui/Text/text.index'
 
@@ -24,7 +25,7 @@ export function CategoryStamps({ category }: { category: string }) {
   const collectedIds = new Set(mine.data?.map((record) => record.stamp.id))
 
   return (
-    <S.List>
+    <Grid>
       {stamps.data.map((stamp) => (
         <Card key={stamp.id}>
           {stamp.image && <S.Photo source={{ uri: stamp.image.url }} contentFit='cover' />}
@@ -49,6 +50,6 @@ export function CategoryStamps({ category }: { category: string }) {
           ) : null}
         </Card>
       ))}
-    </S.List>
+    </Grid>
   )
 }

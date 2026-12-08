@@ -22,6 +22,33 @@ export function Button({
   icon,
 }: ButtonProps) {
   const disabled = isDisabled || isLoading
+  const content = (
+    <>
+      {isLoading ? <ActivityIndicator /> : icon}
+      <S.Label $variant={variant}>{label}</S.Label>
+    </>
+  )
+  const a11y = {
+    accessibilityRole: 'button' as const,
+    accessibilityState: { disabled, busy: isLoading },
+  }
+
+  if (variant === 'glass') {
+    return (
+      <S.GlassPress
+        $isFull={isFull}
+        $isDisabled={disabled}
+        disabled={disabled}
+        onPress={onPress}
+        {...a11y}
+      >
+        <S.GlassFill shape='capsule' isInteractive>
+          {content}
+        </S.GlassFill>
+      </S.GlassPress>
+    )
+  }
+
   return (
     <S.Button
       $variant={variant}
@@ -29,11 +56,9 @@ export function Button({
       $isDisabled={disabled}
       disabled={disabled}
       onPress={onPress}
-      accessibilityRole='button'
-      accessibilityState={{ disabled, busy: isLoading }}
+      {...a11y}
     >
-      {isLoading ? <ActivityIndicator /> : icon}
-      <S.Label $variant={variant}>{label}</S.Label>
+      {content}
     </S.Button>
   )
 }

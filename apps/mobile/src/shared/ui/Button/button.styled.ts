@@ -2,7 +2,9 @@ import styled from '@emotion/native'
 
 import type { AppTheme } from '@naju/theme'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'outline'
+import { Glass } from '../Glass/glass.index'
+
+export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'outline' | 'glass'
 
 const palette = (theme: AppTheme, variant: ButtonVariant) => {
   if (variant === 'primary')
@@ -11,6 +13,8 @@ const palette = (theme: AppTheme, variant: ButtonVariant) => {
     return { bg: theme.color.status.danger, fg: theme.color.text.inverse, border: 'transparent' }
   if (variant === 'outline')
     return { bg: 'transparent', fg: theme.color.text.primary, border: theme.color.border.subtle }
+  if (variant === 'glass')
+    return { bg: 'transparent', fg: theme.color.text.primary, border: 'transparent' }
   return { bg: theme.color.fill.subtle, fg: theme.color.text.primary, border: 'transparent' }
 }
 
@@ -29,6 +33,22 @@ export const Button = styled.Pressable<StyleProps>(({ theme, $variant, $isFull, 
   borderColor: palette(theme, $variant).border,
   backgroundColor: palette(theme, $variant).bg,
   opacity: $isDisabled ? 0.5 : 1,
+}))
+
+export const GlassPress = styled.Pressable<{ $isFull: boolean; $isDisabled: boolean }>(
+  ({ $isFull, $isDisabled }) => ({
+    alignSelf: $isFull ? 'stretch' : 'auto',
+    opacity: $isDisabled ? 0.5 : 1,
+  }),
+)
+
+export const GlassFill = styled(Glass)(({ theme }) => ({
+  minHeight: theme.size.touch + theme.space[1],
+  paddingHorizontal: theme.space[5],
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: theme.space[2],
 }))
 
 export const Label = styled.Text<{ $variant: ButtonVariant }>(({ theme, $variant }) => ({

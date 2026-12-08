@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router'
 
 import { Card } from 'shared/ui/Card/card.index'
+import { Grid } from 'shared/ui/Grid/grid.index'
 import { Failure, Loading } from 'shared/ui/StateView/state-view.index'
 import { Text } from 'shared/ui/Text/text.index'
 
@@ -21,7 +22,7 @@ export function CategoryList() {
   const progress = new Map(summary.data?.byCategory.map((item) => [item.slug, item]))
 
   return (
-    <S.List>
+    <Grid>
       {categories.data.map((category) => {
         const counts = progress.get(category.slug)
         return (
@@ -47,6 +48,6 @@ export function CategoryList() {
           </Card>
         )
       })}
-    </S.List>
+    </Grid>
   )
 }

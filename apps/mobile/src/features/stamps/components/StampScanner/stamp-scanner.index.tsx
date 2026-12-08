@@ -1,12 +1,13 @@
 import { useCameraPermissions, type BarcodeScanningResult } from 'expo-camera'
 import * as Haptics from 'expo-haptics'
-import { useRouter } from 'expo-router'
-import { useRef, useState } from 'react'
+import { useFocusEffect, useIsFocused, useRouter } from 'expo-router'
+import { useCallback, useRef, useState } from 'react'
 import { ActivityIndicator, Linking } from 'react-native'
 
 import { ApiError } from 'shared/api/client'
 import { problemMessage } from 'shared/lib/messages'
 import { Button } from 'shared/ui/Button/button.index'
+import { Glass } from 'shared/ui/Glass/glass.index'
 import { Text } from 'shared/ui/Text/text.index'
 
 import { useCollectStamp } from '../../api/stamp-queries'
@@ -22,6 +23,52 @@ type ScanResult =
   | { kind: 'failed'; message: string }
 
 const BARCODE_SETTINGS = { barcodeTypes: ['qr' as const] }
+const text = stampMessages.scan
+
+const titleOf = (result: Exclude<ScanResult, { kind: 'collecting' }>) => {
+  if (result.kind === 'collected') return result.isNew ? text.newTitle : text.againTitle
+  if (result.kind === 'invalid') return text.invalidTitle
+  return text.failedTitle
+}
+
+type ResultPanelProps = {
+  result: ScanResult | null
+  onRetry: () => void
+  onClose: () => void
+}
+
+function ResultPanel({ result, onRetry, onClose }: ResultPanelProps) {
+  if (result === null) return <Button label={text.done} variant='glass' onPress={onClose} isFull />
+  if (result.kind === 'collecting') {
+    return (
+      <S.Row>
+        <ActivityIndicator />
+        <Text>{text.collecting}</Text>
+      </S.Row>
+    )
+  }
+  return (
+    <>
+      <Text variant='title3' isCentered accessibilityRole='alert'>
+        {titleOf(result)}
+      </Text>
+      {result.kind === 'collected' && (
+        <Text tone='brand' weight='semibold' isCentered>
+          {result.name}
+        </Text>
+      )}
+      {result.kind === 'failed' && (
+        <Text tone='secondary' isCentered>
+          {result.message}
+        </Text>
+      )}
+      <S.Row>
+        <Button label={text.again} variant='glass' onPress={onRetry} />
+        <Button label={text.done} onPress={onClose} />
+      </S.Row>
+    </>
+  )
+}
 
 export function StampScanner() {
   const router = useRouter()
@@ -29,7 +76,17 @@ export function StampScanner() {
   const [result, setResult] = useState<ScanResult | null>(null)
   const isLocked = useRef(false)
   const collect = useCollectStamp()
-  const text = stampMessages.scan
+  const isFocused = useIsFocused()
+
+  // Tabs stay mounted: start fresh each time the tab is opened again.
+  useFocusEffect(
+    useCallback(() => {
+      isLocked.current = false
+      setResult(null)
+    }, []),
+  )
+
+  const close = () => router.navigate('/')
 
   const handleScanned = ({ data }: BarcodeScanningResult) => {
     if (isLocked.current) return
@@ -60,7 +117,7 @@ export function StampScanner() {
     isLocked.current = false
   }
 
-  if (!permission) return <S.Wrapper />
+  if (!permission || !isFocused) return <S.Wrapper />
 
   if (!permission.granted) {
     return (
@@ -80,7 +137,7 @@ export function StampScanner() {
             isFull
           />
         )}
-        <Button label={text.done} variant='secondary' onPress={() => router.back()} isFull />
+        <Button label={text.done} variant='glass' onPress={close} isFull />
       </S.Permission>
     )
   }
@@ -98,40 +155,15 @@ export function StampScanner() {
           {text.guide}
         </Text>
       </S.Overlay>
-      <S.Sheet>
-        {result === null && (
-          <Button label={text.done} variant='secondary' onPress={() => router.back()} isFull />
-        )}
-        {result?.kind === 'collecting' && (
-          <S.Row>
-            <ActivityIndicator />
-            <Text>{text.collecting}</Text>
-          </S.Row>
-        )}
-        {result && result.kind !== 'collecting' && (
-          <>
-            <Text variant='title3' isCentered accessibilityRole='alert'>
-              {result.kind === 'collected' && (result.isNew ? text.newTitle : text.againTitle)}
-              {result.kind === 'invalid' && text.invalidTitle}
-              {result.kind === 'failed' && text.failedTitle}
-            </Text>
-            {result.kind === 'collected' && (
-              <Text tone='brand' weight='semibold' isCentered>
-                {result.name}
-              </Text>
-            )}
-            {result.kind === 'failed' && (
-              <Text tone='secondary' isCentered>
-                {result.message}
-              </Text>
-            )}
-            <S.Row>
-              <Button label={text.again} variant='secondary' onPress={handleRetry} />
-              <Button label={text.done} onPress={() => router.back()} />
-            </S.Row>
-          </>
-        )}
-      </S.Sheet>
+      <S.SheetArea edges={['bottom', 'left', 'right']} pointerEvents='box-none'>
+        <S.SheetWidth>
+          <Glass>
+            <S.Sheet>
+              <ResultPanel result={result} onRetry={handleRetry} onClose={close} />
+            </S.Sheet>
+          </Glass>
+        </S.SheetWidth>
+      </S.SheetArea>
     </S.Wrapper>
   )
 }

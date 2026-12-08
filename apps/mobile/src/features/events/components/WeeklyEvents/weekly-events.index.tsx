@@ -35,7 +35,7 @@ export function WeeklyEvents() {
       <S.More>
         <Button
           label={eventMessages.more}
-          variant='outline'
+          variant='glass'
           onPress={() => router.push('/calendar')}
           icon={<CaretRight size={CARET_SIZE} color={theme.color.text.primary} />}
         />

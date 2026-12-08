@@ -3,27 +3,19 @@ import * as S from './screen.styled'
 type ScreenProps = {
   children: React.ReactNode
   isScrollable?: boolean
-  hasTopInset?: boolean
-  overlay?: React.ReactNode
 }
 
-export function Screen({
-  children,
-  isScrollable = true,
-  hasTopInset = false,
-  overlay,
-}: ScreenProps) {
-  const edges = hasTopInset ? (['top', 'left', 'right'] as const) : (['left', 'right'] as const)
+// automatic content insets keep content clear of the status bar, glass header and native tab bar.
+export function Screen({ children, isScrollable = true }: ScreenProps) {
   return (
-    <S.Wrapper edges={edges}>
+    <S.Wrapper edges={['left', 'right']}>
       {isScrollable ? (
-        <S.Scroll>
+        <S.Scroll contentInsetAdjustmentBehavior='automatic'>
           <S.Content>{children}</S.Content>
         </S.Scroll>
       ) : (
         <S.Content>{children}</S.Content>
       )}
-      {overlay}
     </S.Wrapper>
   )
 }

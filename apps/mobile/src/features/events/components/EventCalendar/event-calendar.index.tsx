@@ -14,6 +14,8 @@ import {
   yearMonthOf,
   type YearMonth,
 } from 'shared/lib/date'
+import { useLayout } from 'shared/lib/useLayout'
+import { Glass } from 'shared/ui/Glass/glass.index'
 import { Empty, Failure, Loading } from 'shared/ui/StateView/state-view.index'
 import { Text } from 'shared/ui/Text/text.index'
 
@@ -30,6 +32,7 @@ const eventsOn = (events: Event[], day: string) =>
 
 export function EventCalendar() {
   const theme = useTheme()
+  const { isWide } = useLayout()
   const currentDay = today()
   const [month, setMonth] = useState<YearMonth>(() => yearMonthOf(currentDay))
   const [selected, setSelected] = useState(currentDay)
@@ -46,64 +49,74 @@ export function EventCalendar() {
   const selectedEvents = eventsOn(all, selected)
 
   return (
-    <S.Wrapper>
-      <S.MonthHeader>
-        <S.IconButton
-          onPress={() => moveMonth(-1)}
-          accessibilityRole='button'
-          accessibilityLabel={eventMessages.previousMonth}
-        >
-          <CaretLeft size={CARET_SIZE} color={theme.color.text.primary} />
-        </S.IconButton>
-        <Text variant='title3' accessibilityRole='header'>
-          {eventMessages.monthTitle(month.year, month.month)}
-        </Text>
-        <S.IconButton
-          onPress={() => moveMonth(1)}
-          accessibilityRole='button'
-          accessibilityLabel={eventMessages.nextMonth}
-        >
-          <CaretRight size={CARET_SIZE} color={theme.color.text.primary} />
-        </S.IconButton>
-      </S.MonthHeader>
+    <S.Wrapper $isWide={isWide}>
+      <S.Month>
+        <S.MonthHeader>
+          <S.IconButton
+            onPress={() => moveMonth(-1)}
+            accessibilityRole='button'
+            accessibilityLabel={eventMessages.previousMonth}
+          >
+            <Glass shape='circle' isInteractive>
+              <S.IconBox>
+                <CaretLeft size={CARET_SIZE} color={theme.color.text.primary} />
+              </S.IconBox>
+            </Glass>
+          </S.IconButton>
+          <Text variant='title3' accessibilityRole='header'>
+            {eventMessages.monthTitle(month.year, month.month)}
+          </Text>
+          <S.IconButton
+            onPress={() => moveMonth(1)}
+            accessibilityRole='button'
+            accessibilityLabel={eventMessages.nextMonth}
+          >
+            <Glass shape='circle' isInteractive>
+              <S.IconBox>
+                <CaretRight size={CARET_SIZE} color={theme.color.text.primary} />
+              </S.IconBox>
+            </Glass>
+          </S.IconButton>
+        </S.MonthHeader>
 
-      <S.Week>
-        {eventMessages.weekdays.map((weekday) => (
-          <S.Cell key={weekday}>
-            <Text variant='caption' tone='tertiary'>
-              {weekday}
-            </Text>
-          </S.Cell>
-        ))}
-      </S.Week>
-      {monthWeeks(month).map((week, weekIndex) => (
-        <S.Week key={week.find(Boolean) ?? weekIndex}>
-          {week.map((day, dayIndex) => {
-            if (!day) return <S.Cell key={`empty-${dayIndex}`} />
-            const count = eventsOn(all, day).length
-            const isSelected = day === selected
-            return (
-              <S.Cell key={day}>
-                <S.Day
-                  $isSelected={isSelected}
-                  $isToday={day === currentDay}
-                  onPress={() => setSelected(day)}
-                  accessibilityRole='button'
-                  accessibilityState={{ selected: isSelected }}
-                  accessibilityLabel={eventMessages.dayLabel(dayOfMonth(day), count)}
-                >
-                  <Text variant='callout' tone={isSelected ? 'inverse' : 'primary'}>
-                    {dayOfMonth(day)}
-                  </Text>
-                </S.Day>
-                <S.Dot $isVisible={count > 0} />
-              </S.Cell>
-            )
-          })}
+        <S.Week>
+          {eventMessages.weekdays.map((weekday) => (
+            <S.Cell key={weekday}>
+              <Text variant='caption' tone='tertiary'>
+                {weekday}
+              </Text>
+            </S.Cell>
+          ))}
         </S.Week>
-      ))}
+        {monthWeeks(month).map((week, weekIndex) => (
+          <S.Week key={week.find(Boolean) ?? weekIndex}>
+            {week.map((day, dayIndex) => {
+              if (!day) return <S.Cell key={`empty-${dayIndex}`} />
+              const count = eventsOn(all, day).length
+              const isSelected = day === selected
+              return (
+                <S.Cell key={day}>
+                  <S.Day
+                    $isSelected={isSelected}
+                    $isToday={day === currentDay}
+                    onPress={() => setSelected(day)}
+                    accessibilityRole='button'
+                    accessibilityState={{ selected: isSelected }}
+                    accessibilityLabel={eventMessages.dayLabel(dayOfMonth(day), count)}
+                  >
+                    <Text variant='callout' tone={isSelected ? 'inverse' : 'primary'}>
+                      {dayOfMonth(day)}
+                    </Text>
+                  </S.Day>
+                  <S.Dot $isVisible={count > 0} />
+                </S.Cell>
+              )
+            })}
+          </S.Week>
+        ))}
+      </S.Month>
 
-      <S.DayEvents>
+      <S.DayEvents $isWide={isWide}>
         {events.isPending && <Loading />}
         {events.isError && <Failure error={events.error} onRetry={() => events.refetch()} />}
         {events.isSuccess && selectedEvents.length === 0 && (
