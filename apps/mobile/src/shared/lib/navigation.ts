@@ -13,8 +13,8 @@ export function useGlassStackOptions() {
     headerShadowVisible: false,
     headerTintColor: theme.color.text.primary,
     headerTitleStyle: { color: theme.color.text.primary },
-    headerStyle: IS_IOS ? undefined : { backgroundColor: theme.color.bg.base },
+    headerStyle: IS_IOS ? undefined : { backgroundColor: theme.color.bg.grouped },
     headerBackButtonDisplayMode: 'minimal' as const,
-    contentStyle: { backgroundColor: theme.color.bg.base },
+    contentStyle: { backgroundColor: theme.color.bg.grouped },
   }
 }

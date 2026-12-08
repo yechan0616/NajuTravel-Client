@@ -5,12 +5,12 @@ type ScreenProps = {
   isScrollable?: boolean
 }
 
-// automatic content insets keep content clear of the status bar, glass header and native tab bar.
+// Bounces only when content is taller than the screen; insets keep it clear of the glass header and tab bar.
 export function Screen({ children, isScrollable = true }: ScreenProps) {
   return (
     <S.Wrapper edges={['left', 'right']}>
       {isScrollable ? (
-        <S.Scroll contentInsetAdjustmentBehavior='automatic'>
+        <S.Scroll contentInsetAdjustmentBehavior='automatic' alwaysBounceVertical={false}>
           <S.Content>{children}</S.Content>
         </S.Scroll>
       ) : (

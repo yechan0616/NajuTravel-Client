@@ -1,11 +1,11 @@
 import { useTheme } from '@emotion/react'
-import { CaretLeft, CaretRight } from 'phosphor-react-native'
 import { useState } from 'react'
 
 import type { Event } from '@naju/api-types'
 
 import {
   dayOfMonth,
+  formatLongDate,
   isBetween,
   monthRange,
   monthWeeks,
@@ -15,8 +15,9 @@ import {
   type YearMonth,
 } from 'shared/lib/date'
 import { useLayout } from 'shared/lib/useLayout'
-import { Glass } from 'shared/ui/Glass/glass.index'
-import { Empty, Failure, Loading } from 'shared/ui/StateView/state-view.index'
+import { Icon } from 'shared/ui/Icon/icon.index'
+import { ListRow, ListSection } from 'shared/ui/List/list.index'
+import { Failure, Loading } from 'shared/ui/StateView/state-view.index'
 import { Text } from 'shared/ui/Text/text.index'
 
 import { useEvents } from '../../api/event-queries'
@@ -25,7 +26,7 @@ import { EventRow } from '../EventRow/event-row.index'
 
 import * as S from './event-calendar.styled'
 
-const CARET_SIZE = 20
+const CHEVRON_SIZE = 18
 
 const eventsOn = (events: Event[], day: string) =>
   events.filter((event) => isBetween(day, event.startsOn, event.endsOn))
@@ -50,82 +51,94 @@ export function EventCalendar() {
 
   return (
     <S.Wrapper $isWide={isWide}>
-      <S.Month>
-        <S.MonthHeader>
-          <S.IconButton
-            onPress={() => moveMonth(-1)}
-            accessibilityRole='button'
-            accessibilityLabel={eventMessages.previousMonth}
-          >
-            <Glass shape='circle' isInteractive>
-              <S.IconBox>
-                <CaretLeft size={CARET_SIZE} color={theme.color.text.primary} />
-              </S.IconBox>
-            </Glass>
-          </S.IconButton>
-          <Text variant='title3' accessibilityRole='header'>
-            {eventMessages.monthTitle(month.year, month.month)}
-          </Text>
-          <S.IconButton
-            onPress={() => moveMonth(1)}
-            accessibilityRole='button'
-            accessibilityLabel={eventMessages.nextMonth}
-          >
-            <Glass shape='circle' isInteractive>
-              <S.IconBox>
-                <CaretRight size={CARET_SIZE} color={theme.color.text.primary} />
-              </S.IconBox>
-            </Glass>
-          </S.IconButton>
-        </S.MonthHeader>
+      <S.Pane>
+        <S.Card>
+          <S.MonthHeader>
+            <Text variant='headline' accessibilityRole='header'>
+              {eventMessages.monthTitle(month.year, month.month)}
+            </Text>
+            <S.MonthButtons>
+              <S.IconButton
+                onPress={() => moveMonth(-1)}
+                accessibilityRole='button'
+                accessibilityLabel={eventMessages.previousMonth}
+              >
+                <Icon
+                  name='chevron.left'
+                  size={CHEVRON_SIZE}
+                  color={theme.color.brand.primary}
+                  weight='semibold'
+                />
+              </S.IconButton>
+              <S.IconButton
+                onPress={() => moveMonth(1)}
+                accessibilityRole='button'
+                accessibilityLabel={eventMessages.nextMonth}
+              >
+                <Icon
+                  name='chevron.right'
+                  size={CHEVRON_SIZE}
+                  color={theme.color.brand.primary}
+                  weight='semibold'
+                />
+              </S.IconButton>
+            </S.MonthButtons>
+          </S.MonthHeader>
 
-        <S.Week>
-          {eventMessages.weekdays.map((weekday) => (
-            <S.Cell key={weekday}>
-              <Text variant='caption' tone='tertiary'>
-                {weekday}
-              </Text>
-            </S.Cell>
-          ))}
-        </S.Week>
-        {monthWeeks(month).map((week, weekIndex) => (
-          <S.Week key={week.find(Boolean) ?? weekIndex}>
-            {week.map((day, dayIndex) => {
-              if (!day) return <S.Cell key={`empty-${dayIndex}`} />
-              const count = eventsOn(all, day).length
-              const isSelected = day === selected
-              return (
-                <S.Cell key={day}>
-                  <S.Day
-                    $isSelected={isSelected}
-                    $isToday={day === currentDay}
-                    onPress={() => setSelected(day)}
-                    accessibilityRole='button'
-                    accessibilityState={{ selected: isSelected }}
-                    accessibilityLabel={eventMessages.dayLabel(dayOfMonth(day), count)}
-                  >
-                    <Text variant='callout' tone={isSelected ? 'inverse' : 'primary'}>
-                      {dayOfMonth(day)}
-                    </Text>
-                  </S.Day>
-                  <S.Dot $isVisible={count > 0} />
-                </S.Cell>
-              )
-            })}
+          <S.Week>
+            {eventMessages.weekdays.map((weekday) => (
+              <S.Cell key={weekday}>
+                <Text variant='caption' tone='tertiary' weight='semibold'>
+                  {weekday}
+                </Text>
+              </S.Cell>
+            ))}
           </S.Week>
-        ))}
-      </S.Month>
+          {monthWeeks(month).map((week, weekIndex) => (
+            <S.Week key={week.find(Boolean) ?? weekIndex}>
+              {week.map((day, dayIndex) => {
+                if (!day) return <S.Cell key={`empty-${dayIndex}`} />
+                const count = eventsOn(all, day).length
+                const isSelected = day === selected
+                const isToday = day === currentDay
+                return (
+                  <S.Cell key={day}>
+                    <S.Day
+                      $isSelected={isSelected}
+                      onPress={() => setSelected(day)}
+                      accessibilityRole='button'
+                      accessibilityState={{ selected: isSelected }}
+                      accessibilityLabel={eventMessages.dayLabel(dayOfMonth(day), count)}
+                    >
+                      <Text
+                        variant='body'
+                        weight={isSelected || isToday ? 'semibold' : 'regular'}
+                        tone={isSelected ? 'inverse' : isToday ? 'brand' : 'primary'}
+                      >
+                        {dayOfMonth(day)}
+                      </Text>
+                    </S.Day>
+                    <S.Dot $isVisible={count > 0} />
+                  </S.Cell>
+                )
+              })}
+            </S.Week>
+          ))}
+        </S.Card>
+      </S.Pane>
 
-      <S.DayEvents $isWide={isWide}>
-        {events.isPending && <Loading />}
-        {events.isError && <Failure error={events.error} onRetry={() => events.refetch()} />}
-        {events.isSuccess && selectedEvents.length === 0 && (
-          <Empty message={eventMessages.dayEmpty} />
-        )}
-        {selectedEvents.map((event) => (
-          <EventRow key={event.id} event={event} shownDay={selected} hasDetail />
-        ))}
-      </S.DayEvents>
+      <S.Pane>
+        <ListSection header={formatLongDate(selected)}>
+          {events.isPending && <Loading />}
+          {events.isError && <Failure error={events.error} onRetry={() => events.refetch()} />}
+          {events.isSuccess && selectedEvents.length === 0 && (
+            <ListRow title={eventMessages.dayEmpty} tone='secondary' />
+          )}
+          {selectedEvents.map((event) => (
+            <EventRow key={event.id} event={event} shownDay={selected} hasDetail />
+          ))}
+        </ListSection>
+      </S.Pane>
     </S.Wrapper>
   )
 }

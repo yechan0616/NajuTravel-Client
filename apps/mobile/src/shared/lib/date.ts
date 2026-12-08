@@ -66,3 +66,14 @@ const shortDate = new Intl.DateTimeFormat('ko-KR', {
 })
 
 export const formatShortDate = (day: string) => shortDate.format(toDate(day))
+
+const longDay = new Intl.DateTimeFormat('ko-KR', {
+  timeZone: 'UTC',
+  month: 'long',
+  day: 'numeric',
+  weekday: 'long',
+})
+
+export const formatLongDate = (day: string) => longDay.format(toDate(day))
+
+export const weekdayOf = (day: string) => toDate(day).getUTCDay()

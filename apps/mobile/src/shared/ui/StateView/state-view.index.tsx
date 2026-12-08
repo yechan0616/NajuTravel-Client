@@ -34,7 +34,7 @@ export function Failure({ error, onRetry }: { error: Error; onRetry: () => void 
       <Text tone='secondary' isCentered>
         {message}
       </Text>
-      <Button label={messages.common.retry} variant='outline' onPress={onRetry} />
+      <Button label={messages.common.retry} variant='secondary' onPress={onRetry} />
     </S.Wrapper>
   )
 }

@@ -1,13 +1,16 @@
 export const stampMessages = {
   title: '스탬프',
-  collectedLead: '지금까지 모은 스탬프는 총 ',
-  collectedCount: (count: number) => `${count}개`,
-  collectedTail: '에요!',
-  remainingLead: '아직 ',
-  remainingCount: (count: number) => `${count}곳`,
-  remainingTail: '이 남았어요.',
+  seeAll: '모두 보기',
+  ofTotal: (total: number) => `/ ${total}곳`,
+  progressNote: (remaining: number) =>
+    remaining > 0
+      ? `${remaining}곳만 더 가면 나주 스탬프를 모두 모아요.`
+      : '나주 스탬프를 모두 모았어요!',
+  progressLabel: (collected: number, total: number) => `${total}곳 중 ${collected}곳 모음`,
+  remainingTitle: '아직 못 간 곳',
   allCollected: '모든 스탬프를 모았어요!',
-  progress: (collected: number, total: number) => `${collected} / ${total}`,
+  progress: (collected: number, total: number) => `${collected}/${total}`,
+  categoryHeader: (collected: number, total: number) => `${total}곳 중 ${collected}곳 모음`,
   categoryEmpty: '여기에 스탬프가 생길 예정이에요!',
   collected: '모음',
   myTitle: '내 스탬프',

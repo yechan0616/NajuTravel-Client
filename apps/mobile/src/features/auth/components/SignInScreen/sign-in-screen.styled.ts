@@ -6,16 +6,30 @@ export const Wrapper = styled(SafeAreaView)(({ theme }) => ({
   width: '100%',
   maxWidth: theme.size.readable,
   alignSelf: 'center',
-  justifyContent: 'center',
-  gap: theme.space[8],
-  paddingHorizontal: theme.space[5],
+  paddingHorizontal: theme.space[6],
+  paddingBottom: theme.space[4],
   backgroundColor: theme.color.bg.base,
 }))
 
 export const Intro = styled.View(({ theme }) => ({
-  gap: theme.space[1],
+  flex: 1,
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: theme.space[3],
 }))
 
-export const Logo = styled.View(({ theme }) => ({
+// A squircle-like tile in the brand teal, standing in for the app icon.
+export const AppIcon = styled.View(({ theme }) => ({
+  width: theme.size.avatar.xl,
+  height: theme.size.avatar.xl,
+  alignItems: 'center',
+  justifyContent: 'center',
   marginBottom: theme.space[3],
+  borderRadius: theme.radius.group - 4,
+  borderCurve: 'continuous',
+  backgroundColor: theme.color.brand.teal,
+}))
+
+export const Bottom = styled.View(({ theme }) => ({
+  gap: theme.space[3],
 }))

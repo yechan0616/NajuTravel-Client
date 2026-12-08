@@ -1,7 +1,7 @@
 export const eventMessages = {
-  weekTitle: '이번주 일정이에요',
+  weekTitle: '이번 주 일정',
   weekEmpty: '이번 주 일정이 없어요.',
-  more: '자세히 보기',
+  more: '캘린더에서 모두 보기',
   calendarTitle: '캘린더',
   dayEmpty: '이날은 일정이 없어요.',
   previousMonth: '이전 달',

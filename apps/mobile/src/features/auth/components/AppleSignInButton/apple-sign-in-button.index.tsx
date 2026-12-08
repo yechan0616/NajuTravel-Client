@@ -36,7 +36,7 @@ export function AppleSignInButton() {
             ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE
             : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK
         }
-        cornerRadius={theme.radius.lg}
+        cornerRadius={theme.size.button / 2}
         onPress={() => signIn.mutate()}
       />
       {error && (

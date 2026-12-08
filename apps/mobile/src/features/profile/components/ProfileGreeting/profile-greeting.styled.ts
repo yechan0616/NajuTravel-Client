@@ -1,7 +1,6 @@
 import styled from '@emotion/native'
 
-export const Wrapper = styled.View(({ theme }) => ({
-  flexDirection: 'row',
-  alignItems: 'center',
-  gap: theme.space[3],
+export const AvatarButton = styled.Pressable(({ theme }) => ({
+  borderRadius: theme.radius.full,
+  marginBottom: theme.space[0.5],
 }))

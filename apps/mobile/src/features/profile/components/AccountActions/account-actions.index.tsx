@@ -1,12 +1,10 @@
 import { Alert } from 'react-native'
 
 import { messages } from 'shared/lib/messages'
-import { Button } from 'shared/ui/Button/button.index'
+import { ListRow, ListSection } from 'shared/ui/List/list.index'
 
 import { useDeleteAccount } from '../../api/profile-queries'
 import { profileMessages } from '../../lib/messages'
-
-import * as S from './account-actions.styled'
 
 type AccountActionsProps = {
   onSignOut: () => void
@@ -33,21 +31,23 @@ export function AccountActions({ onSignOut, isSigningOut, onAccountDeleted }: Ac
   }
 
   return (
-    <S.Wrapper>
-      <Button
-        label={profileMessages.signOut}
-        variant='danger'
-        onPress={onSignOut}
-        isLoading={isSigningOut}
-        isFull
-      />
-      <S.DeleteLink
-        onPress={handleDelete}
-        disabled={deleteAccount.isPending}
-        accessibilityRole='button'
-      >
-        <S.DeleteLabel>{profileMessages.deleteAccount}</S.DeleteLabel>
-      </S.DeleteLink>
-    </S.Wrapper>
+    <>
+      <ListSection>
+        <ListRow
+          title={profileMessages.signOut}
+          tone='danger'
+          isCentered
+          onPress={isSigningOut ? undefined : onSignOut}
+        />
+      </ListSection>
+      <ListSection footer={profileMessages.deleteFooter}>
+        <ListRow
+          title={profileMessages.deleteAccount}
+          tone='danger'
+          isCentered
+          onPress={deleteAccount.isPending ? undefined : handleDelete}
+        />
+      </ListSection>
+    </>
   )
 }

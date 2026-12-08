@@ -19,7 +19,7 @@ export const Photo = styled(Image)<{ $width: number; $height: number }>(
   ({ theme, $width, $height }) => ({
     width: $width,
     height: $height,
-    borderRadius: theme.radius.lg,
+    borderRadius: theme.radius.group,
     backgroundColor: theme.color.fill.subtle,
   }),
 )

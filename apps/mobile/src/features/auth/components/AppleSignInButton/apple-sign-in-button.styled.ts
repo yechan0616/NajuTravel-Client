@@ -8,5 +8,5 @@ export const Wrapper = styled.View(({ theme }) => ({
 
 export const AppleButton = styled(AppleAuthenticationButton)(({ theme }) => ({
   alignSelf: 'stretch',
-  height: theme.size.touch + theme.space[2],
+  height: theme.size.button,
 }))

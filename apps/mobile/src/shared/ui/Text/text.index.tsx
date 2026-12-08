@@ -9,7 +9,14 @@ type TextProps = NativeTextProps & {
   isCentered?: boolean
 }
 
-const HEADING_VARIANTS: S.TextVariant[] = ['display', 'title1', 'title2', 'title3']
+const DEFAULT_WEIGHT: Partial<Record<S.TextVariant, S.TextWeight>> = {
+  largeTitle: 'bold',
+  display: 'bold',
+  title1: 'bold',
+  title2: 'bold',
+  title3: 'semibold',
+  headline: 'semibold',
+}
 
 export function Text({
   variant = 'body',
@@ -18,12 +25,11 @@ export function Text({
   isCentered = false,
   ...props
 }: TextProps) {
-  const resolvedWeight = weight ?? (HEADING_VARIANTS.includes(variant) ? 'semibold' : 'regular')
   return (
     <S.Text
       $variant={variant}
       $tone={tone}
-      $weight={resolvedWeight}
+      $weight={weight ?? DEFAULT_WEIGHT[variant] ?? 'regular'}
       $isCentered={isCentered}
       {...props}
     />

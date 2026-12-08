@@ -1,7 +1,10 @@
 import type { Event } from '@naju/api-types'
 
-import { dayOfMonth, formatShortDate } from 'shared/lib/date'
+import { dayOfMonth, formatShortDate, weekdayOf } from 'shared/lib/date'
+import { ListRow } from 'shared/ui/List/list.index'
 import { Text } from 'shared/ui/Text/text.index'
+
+import { eventMessages } from '../../lib/messages'
 
 import * as S from './event-row.styled'
 
@@ -16,31 +19,25 @@ const period = (event: Event) =>
     ? formatShortDate(event.startsOn)
     : `${formatShortDate(event.startsOn)} ~ ${formatShortDate(event.endsOn)}`
 
+// The date tile mirrors the Calendar app icon: weekday in red over the day number.
 export function EventRow({ event, shownDay, hasDetail = false }: EventRowProps) {
   return (
-    <S.Row>
-      <S.Day>
-        <Text variant='callout' weight='semibold'>
-          {dayOfMonth(shownDay)}
-        </Text>
-      </S.Day>
-      <S.Body>
-        <Text variant='body' weight='semibold'>
-          {event.title}
-        </Text>
-        {hasDetail && (
-          <>
-            <Text variant='caption' tone='secondary'>
-              {[period(event), event.location].filter(Boolean).join(' · ')}
-            </Text>
-            {event.description ? (
-              <Text variant='caption' tone='tertiary'>
-                {event.description}
-              </Text>
-            ) : null}
-          </>
-        )}
-      </S.Body>
-    </S.Row>
+    <ListRow
+      title={event.title}
+      subtitle={
+        hasDetail ? [period(event), event.location].filter(Boolean).join(' · ') : event.location
+      }
+      note={hasDetail ? event.description : null}
+      leading={
+        <S.DateTile>
+          <Text variant='caption' tone='danger' weight='semibold'>
+            {eventMessages.weekdays[weekdayOf(shownDay)]}
+          </Text>
+          <Text variant='title3' weight='regular'>
+            {dayOfMonth(shownDay)}
+          </Text>
+        </S.DateTile>
+      }
+    />
   )
 }

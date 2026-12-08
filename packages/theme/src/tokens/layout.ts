@@ -1,5 +1,6 @@
 export const space = {
   0: 0,
+  0.5: 2,
   1: 4,
   2: 8,
   3: 12,
@@ -15,7 +16,10 @@ export const space = {
 export const radius = {
   sm: 4,
   md: 8,
+  tile: 7,
+  thumbnail: 10,
   lg: 16,
+  group: 26,
   full: 9999,
 } as const
 
@@ -25,9 +29,17 @@ export const size = {
   divider: 10,
   avatar: {
     sm: 32,
+    md: 40,
     lg: 64,
+    xl: 88,
   },
-  calendarDay: 36,
+  button: 50,
+  row: 44,
+  iconTile: 30,
+  dateTile: 44,
+  calendarDay: 40,
+  thumbnail: 56,
+  progress: 6,
   fab: 60,
   readable: 520,
   contentMax: 1040,

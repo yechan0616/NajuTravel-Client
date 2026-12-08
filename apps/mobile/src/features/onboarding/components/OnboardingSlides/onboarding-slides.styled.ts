@@ -1,42 +1,52 @@
 import styled from '@emotion/native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
+import type { AppTheme } from '@naju/theme'
+
 export const Wrapper = styled(SafeAreaView)(({ theme }) => ({
   flex: 1,
-  width: '100%',
-  maxWidth: theme.size.readable,
-  alignSelf: 'center',
-  paddingHorizontal: theme.space[5],
-  paddingBottom: theme.space[5],
   backgroundColor: theme.color.bg.base,
 }))
 
-export const Center = styled.View(({ theme }) => ({
+export const Scroll = styled.ScrollView({
   flex: 1,
-  alignItems: 'center',
-  justifyContent: 'center',
-  gap: theme.space[8],
+})
+
+export const scrollContent = (theme: AppTheme) => ({
+  flexGrow: 1,
+  justifyContent: 'center' as const,
+  width: '100%' as const,
+  maxWidth: theme.size.readable,
+  alignSelf: 'center' as const,
+  gap: theme.space[12],
+  paddingHorizontal: theme.space[8],
+  paddingVertical: theme.space[8],
+})
+
+export const Features = styled.View(({ theme }) => ({
+  gap: theme.space[6],
 }))
 
-export const IconCircle = styled.View(({ theme }) => ({
-  padding: theme.space[6],
-  borderRadius: theme.radius.full,
-  backgroundColor: theme.color.bg.info,
+export const Feature = styled.View(({ theme }) => ({
+  flexDirection: 'row',
+  alignItems: 'center',
+  gap: theme.space[4],
+}))
+
+export const FeatureIcon = styled.View(({ theme }) => ({
+  width: theme.size.avatar.md + theme.space[2],
+  alignItems: 'center',
+}))
+
+export const FeatureText = styled.View(({ theme }) => ({
+  flex: 1,
+  gap: theme.space[0.5],
 }))
 
 export const Bottom = styled.View(({ theme }) => ({
-  alignItems: 'center',
-  gap: theme.space[8],
-}))
-
-export const Dots = styled.View(({ theme }) => ({
-  flexDirection: 'row',
-  gap: theme.space[2],
-}))
-
-export const Dot = styled.View<{ $isActive: boolean }>(({ theme, $isActive }) => ({
-  width: $isActive ? theme.space[8] : theme.space[2],
-  height: theme.space[2],
-  borderRadius: theme.radius.full,
-  backgroundColor: $isActive ? theme.color.brand.primary : theme.color.border.subtle,
+  width: '100%',
+  maxWidth: theme.size.readable,
+  alignSelf: 'center',
+  paddingHorizontal: theme.space[6],
+  paddingBottom: theme.space[4],
 }))

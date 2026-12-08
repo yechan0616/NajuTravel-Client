@@ -1,42 +1,31 @@
 import styled from '@emotion/native'
 
-export const Wrapper = styled.View(({ theme }) => ({
-  gap: theme.space[3],
-}))
-
-export const Row = styled.View(({ theme }) => ({
-  flexDirection: 'row',
+export const Header = styled.View(({ theme }) => ({
   alignItems: 'center',
-  gap: theme.space[4],
+  gap: theme.space[3],
+  paddingHorizontal: theme.space[5],
+  paddingTop: theme.space[2],
+  paddingBottom: theme.space[6],
 }))
 
 export const AvatarButton = styled.Pressable(({ theme }) => ({
   alignItems: 'center',
+  gap: theme.space[2],
+}))
+
+export const Name = styled.View(({ theme }) => ({
+  alignItems: 'center',
   gap: theme.space[1],
 }))
 
-export const Info = styled.View(({ theme }) => ({
-  flex: 1,
-  gap: theme.space[1],
-}))
-
-export const Link = styled.Pressable(({ theme }) => ({
-  alignSelf: 'flex-start',
-  minHeight: theme.size.touch,
+export const Field = styled.View(({ theme }) => ({
+  minHeight: theme.size.row + theme.space[2],
   justifyContent: 'center',
+  paddingHorizontal: theme.space[4],
 }))
 
 export const Input = styled.TextInput(({ theme }) => ({
-  minHeight: theme.size.touch,
-  paddingHorizontal: theme.space[3],
-  borderRadius: theme.radius.md,
-  borderWidth: 1,
-  borderColor: theme.color.border.subtle,
+  paddingVertical: theme.space[3],
   fontSize: theme.font.size.body,
   color: theme.color.text.primary,
-}))
-
-export const Actions = styled.View(({ theme }) => ({
-  flexDirection: 'row',
-  gap: theme.space[2],
 }))

@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { ApiError } from 'shared/api/client'
 import { problemMessage } from 'shared/lib/messages'
 import { Avatar } from 'shared/ui/Avatar/avatar.index'
-import { Button } from 'shared/ui/Button/button.index'
+import { ListSection } from 'shared/ui/List/list.index'
 import { Failure, Loading } from 'shared/ui/StateView/state-view.index'
 import { Text } from 'shared/ui/Text/text.index'
 
@@ -14,10 +14,12 @@ import { profileMessages } from '../../lib/messages'
 import * as S from './profile-editor.styled'
 
 const IMAGE_QUALITY = 0.8
+const NICKNAME_MAX = 20
 
 const errorText = (error: Error | null) =>
   error ? problemMessage(error instanceof ApiError ? error.code : 'INTERNAL_ERROR') : null
 
+// Contacts-style header plus an always-editable name field that saves when editing ends.
 export function ProfileEditor() {
   const me = useMe()
   const rename = useRename()
@@ -38,75 +40,58 @@ export function ProfileEditor() {
     if (asset) changeImage.mutate(asset)
   }
 
-  const handleSave = () => {
-    if (draft === null) return
-    rename.mutate(draft, { onSuccess: () => setDraft(null) })
+  const handleEndEditing = () => {
+    const nickname = draft?.trim()
+    if (!nickname || nickname === me.data.nickname) {
+      setDraft(null)
+      return
+    }
+    rename.mutate(nickname, { onSuccess: () => setDraft(null) })
   }
 
   const message = errorText(rename.error) ?? errorText(changeImage.error)
 
   return (
-    <S.Wrapper>
-      <S.Row>
+    <>
+      <S.Header>
         <S.AvatarButton
           onPress={handlePickImage}
           disabled={changeImage.isPending}
           accessibilityRole='button'
           accessibilityLabel={profileMessages.changePhoto}
         >
-          <Avatar url={me.data.profileImage?.url} size='lg' />
-          <Text variant='caption' tone='brand'>
+          <Avatar url={me.data.profileImage?.url} size='xl' />
+          <Text variant='subheadline' tone='brand'>
             {profileMessages.changePhoto}
           </Text>
         </S.AvatarButton>
-        <S.Info>
-          {draft === null ? (
-            <>
-              <Text variant='title3'>{me.data.nickname}</Text>
-              {me.data.email && (
-                <Text variant='caption' tone='tertiary'>
-                  {me.data.email}
-                </Text>
-              )}
-              <S.Link onPress={() => setDraft(me.data.nickname)} accessibilityRole='button'>
-                <Text variant='callout' tone='brand'>
-                  {profileMessages.editNickname}
-                </Text>
-              </S.Link>
-            </>
-          ) : (
-            <>
-              <S.Input
-                value={draft}
-                onChangeText={setDraft}
-                maxLength={20}
-                placeholder={profileMessages.nicknamePlaceholder}
-                autoFocus
-                returnKeyType='done'
-                onSubmitEditing={handleSave}
-                accessibilityLabel={profileMessages.editNickname}
-              />
-              <S.Actions>
-                <Button
-                  label={profileMessages.save}
-                  onPress={handleSave}
-                  isLoading={rename.isPending}
-                />
-                <Button
-                  label={profileMessages.cancel}
-                  variant='secondary'
-                  onPress={() => setDraft(null)}
-                />
-              </S.Actions>
-            </>
+        <S.Name>
+          <Text variant='title2' isCentered>
+            {me.data.nickname}
+          </Text>
+          {me.data.email && (
+            <Text variant='subheadline' tone='secondary' isCentered>
+              {me.data.email}
+            </Text>
           )}
-        </S.Info>
-      </S.Row>
-      {message && (
-        <Text variant='callout' tone='danger' accessibilityRole='alert'>
-          {message}
-        </Text>
-      )}
-    </S.Wrapper>
+        </S.Name>
+      </S.Header>
+
+      <ListSection header={profileMessages.nickname} footer={message ?? undefined}>
+        <S.Field>
+          <S.Input
+            value={draft ?? me.data.nickname}
+            onChangeText={setDraft}
+            onEndEditing={handleEndEditing}
+            maxLength={NICKNAME_MAX}
+            placeholder={profileMessages.nicknamePlaceholder}
+            returnKeyType='done'
+            clearButtonMode='while-editing'
+            editable={!rename.isPending}
+            accessibilityLabel={profileMessages.editNickname}
+          />
+        </S.Field>
+      </ListSection>
+    </>
   )
 }

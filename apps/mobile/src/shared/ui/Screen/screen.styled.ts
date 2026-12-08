@@ -3,7 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 
 export const Wrapper = styled(SafeAreaView)(({ theme }) => ({
   flex: 1,
-  backgroundColor: theme.color.bg.base,
+  backgroundColor: theme.color.bg.grouped,
 }))
 
 export const Scroll = styled.ScrollView({
@@ -11,9 +11,9 @@ export const Scroll = styled.ScrollView({
 })
 
 export const Content = styled.View(({ theme }) => ({
-  flex: 1,
   width: '100%',
   maxWidth: theme.size.contentMax,
   alignSelf: 'center',
-  paddingBottom: theme.space[16],
+  paddingTop: theme.space[2],
+  paddingBottom: theme.space[4],
 }))

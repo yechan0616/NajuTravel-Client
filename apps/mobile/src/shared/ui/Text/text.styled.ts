@@ -22,10 +22,10 @@ type StyleProps = {
   $isCentered: boolean
 }
 
+// No custom letter spacing: the system font applies its own optical tracking per size.
 export const Text = styled.Text<StyleProps>(({ theme, $variant, $tone, $weight, $isCentered }) => ({
   fontSize: theme.font.size[$variant],
   lineHeight: theme.font.lineHeight[$variant],
-  letterSpacing: theme.font.letterSpacing[$variant],
   fontWeight: theme.font.weight[$weight],
   color: toneColor(theme, $tone),
   textAlign: $isCentered ? 'center' : 'auto',
