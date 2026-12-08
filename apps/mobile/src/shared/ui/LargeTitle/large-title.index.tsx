@@ -4,24 +4,18 @@ import * as S from './large-title.styled'
 
 type LargeTitleProps = {
   title: string
-  eyebrow?: string
   trailing?: React.ReactNode
 }
 
-// In-content large title for screens without a navigation bar (the Fitness/News "Summary" header).
-export function LargeTitle({ title, eyebrow, trailing }: LargeTitleProps) {
+// In-content large title for screens without a navigation bar.
+export function LargeTitle({ title, trailing }: LargeTitleProps) {
   return (
     <S.Wrapper>
-      <S.Text>
-        {eyebrow && (
-          <Text variant='footnote' tone='secondary' weight='semibold'>
-            {eyebrow}
-          </Text>
-        )}
-        <Text variant='largeTitle' accessibilityRole='header'>
+      <S.Title>
+        <Text variant='largeTitle' accessibilityRole='header' numberOfLines={1}>
           {title}
         </Text>
-      </S.Text>
+      </S.Title>
       {trailing}
     </S.Wrapper>
   )

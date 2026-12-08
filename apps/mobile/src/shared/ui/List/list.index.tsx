@@ -54,7 +54,6 @@ type ListRowProps = {
   hasChevron?: boolean
   tone?: 'primary' | 'secondary' | 'brand' | 'danger'
   isCentered?: boolean
-  subtitleLines?: number
   onPress?: () => void
   accessibilityLabel?: string
 }
@@ -71,7 +70,6 @@ export function ListRow({
   hasChevron = false,
   tone = 'primary',
   isCentered = false,
-  subtitleLines = 2,
   onPress,
   accessibilityLabel,
 }: ListRowProps) {
@@ -89,7 +87,7 @@ export function ListRow({
           {title}
         </Text>
         {subtitle ? (
-          <Text variant='subheadline' tone='secondary' numberOfLines={subtitleLines}>
+          <Text variant='subheadline' tone='secondary' numberOfLines={2}>
             {subtitle}
           </Text>
         ) : null}

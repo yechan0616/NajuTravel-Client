@@ -1,9 +1,8 @@
 import { useTheme } from '@emotion/react'
-import { useState } from 'react'
-
-import type { Event } from '@naju/api-types'
+import { useMemo, useState } from 'react'
 
 import {
+  addDays,
   dayOfMonth,
   formatLongDate,
   isBetween,
@@ -28,9 +27,6 @@ import * as S from './event-calendar.styled'
 
 const CHEVRON_SIZE = 18
 
-const eventsOn = (events: Event[], day: string) =>
-  events.filter((event) => isBetween(day, event.startsOn, event.endsOn))
-
 export function EventCalendar() {
   const theme = useTheme()
   const { isWide } = useLayout()
@@ -39,7 +35,18 @@ export function EventCalendar() {
   const [selected, setSelected] = useState(currentDay)
   const { from, to } = monthRange(month)
   const events = useEvents(from, to)
-  const all = events.data ?? []
+  const all = events.data
+  const weeks = useMemo(() => monthWeeks(month), [month])
+  // One pass per data change instead of filtering every event for each of ~35 cells per render.
+  const counts = useMemo(() => {
+    const byDay = new Map<string, number>()
+    for (const event of all ?? []) {
+      for (let day = event.startsOn; day <= event.endsOn; day = addDays(day, 1)) {
+        byDay.set(day, (byDay.get(day) ?? 0) + 1)
+      }
+    }
+    return byDay
+  }, [all])
 
   const moveMonth = (amount: number) => {
     const next = shiftMonth(month, amount)
@@ -47,7 +54,9 @@ export function EventCalendar() {
     setSelected(monthRange(next).from)
   }
 
-  const selectedEvents = eventsOn(all, selected)
+  const selectedEvents = (all ?? []).filter((event) =>
+    isBetween(selected, event.startsOn, event.endsOn),
+  )
 
   return (
     <S.Wrapper $isWide={isWide}>
@@ -94,11 +103,11 @@ export function EventCalendar() {
               </S.Cell>
             ))}
           </S.Week>
-          {monthWeeks(month).map((week, weekIndex) => (
+          {weeks.map((week, weekIndex) => (
             <S.Week key={week.find(Boolean) ?? weekIndex}>
               {week.map((day, dayIndex) => {
                 if (!day) return <S.Cell key={`empty-${dayIndex}`} />
-                const count = eventsOn(all, day).length
+                const count = counts.get(day) ?? 0
                 const isSelected = day === selected
                 const isToday = day === currentDay
                 return (

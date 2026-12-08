@@ -4,7 +4,6 @@ export const profileMessages = {
   account: '계정',
   editNickname: '이름 수정',
   nicknamePlaceholder: '닉네임 (1~20자)',
-  save: '저장',
   cancel: '취소',
   signOut: '로그아웃',
   deleteAccount: '회원 탈퇴',

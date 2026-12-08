@@ -6,7 +6,6 @@ export const stampMessages = {
   collected: '모음',
   myTitle: '내 스탬프',
   myEmpty: '아직 모은 스탬프가 없어요. 명소의 QR을 찍어 보세요.',
-  collectedOn: (date: string) => `${date}에 모음`,
   scan: {
     open: 'QR 스캔',
     guide: '명소에 있는 스탬프 QR을 네모 안에 맞춰 주세요.',
