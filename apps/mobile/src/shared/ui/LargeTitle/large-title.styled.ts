@@ -2,7 +2,7 @@ import styled from '@emotion/native'
 
 export const Wrapper = styled.View(({ theme }) => ({
   flexDirection: 'row',
-  alignItems: 'flex-end',
+  alignItems: 'center',
   justifyContent: 'space-between',
   gap: theme.space[3],
   paddingHorizontal: theme.space[5],
@@ -10,6 +10,6 @@ export const Wrapper = styled.View(({ theme }) => ({
   paddingBottom: theme.space[5],
 }))
 
-export const Text = styled.View({
+export const Title = styled.View({
   flex: 1,
 })

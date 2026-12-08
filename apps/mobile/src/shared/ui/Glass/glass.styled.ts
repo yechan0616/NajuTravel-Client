@@ -3,7 +3,7 @@ import { GlassView } from 'expo-glass-effect'
 
 import type { AppTheme } from '@naju/theme'
 
-export type GlassShape = 'rounded' | 'capsule' | 'circle'
+export type GlassShape = 'rounded' | 'capsule'
 
 const radiusOf = (theme: AppTheme, shape: GlassShape) =>
   shape === 'rounded' ? theme.radius.lg : theme.radius.full

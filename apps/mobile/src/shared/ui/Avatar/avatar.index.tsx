@@ -5,7 +5,7 @@ import * as S from './avatar.styled'
 
 type AvatarProps = {
   url?: string | null
-  size: 'sm' | 'md' | 'lg' | 'xl'
+  size: 'md' | 'xl'
 }
 
 export function Avatar({ url, size }: AvatarProps) {

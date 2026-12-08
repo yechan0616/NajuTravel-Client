@@ -1,5 +1,5 @@
 import { darkColor, lightColor } from './tokens/color'
-import { breakpoint, radius, size, space, zIndex } from './tokens/layout'
+import { breakpoint, radius, size, space } from './tokens/layout'
 import { font } from './tokens/typography'
 
 export const lightTheme = {
@@ -8,7 +8,6 @@ export const lightTheme = {
   space,
   radius,
   size,
-  zIndex,
   breakpoint,
 }
 

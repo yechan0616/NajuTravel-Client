@@ -9,8 +9,6 @@ export const messages = {
     retry: '다시 시도',
     loadFailed: '불러오지 못했어요.',
     cancel: '취소',
-    confirm: '확인',
-    close: '닫기',
   },
   problem: {
     NETWORK_ERROR: '서버에 연결할 수 없어요. 네트워크를 확인해 주세요.',

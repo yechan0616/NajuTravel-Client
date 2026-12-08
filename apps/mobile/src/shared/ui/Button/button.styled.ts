@@ -4,19 +4,18 @@ import type { AppTheme } from '@naju/theme'
 
 import { Glass } from '../Glass/glass.index'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'glass'
+export type ButtonVariant = 'primary' | 'secondary' | 'glass'
 
-// Capsule buttons: filled (primary), tinted (secondary), destructive, and Liquid Glass.
+// Capsule buttons: filled (primary), gray with a blue label (secondary), and Liquid Glass.
 const palette = (theme: AppTheme, variant: ButtonVariant) => {
   if (variant === 'primary') return { bg: theme.color.brand.primary, fg: theme.color.text.inverse }
-  if (variant === 'danger') return { bg: theme.color.fill.subtle, fg: theme.color.status.danger }
   if (variant === 'glass') return { bg: 'transparent', fg: theme.color.text.primary }
   return { bg: theme.color.fill.subtle, fg: theme.color.brand.primary }
 }
 
-type StyleProps = { $variant: ButtonVariant; $isFull: boolean; $isDisabled: boolean }
+type StyleProps = { $variant: ButtonVariant; $isFull: boolean }
 
-export const Button = styled.Pressable<StyleProps>(({ theme, $variant, $isFull, $isDisabled }) => ({
+export const Button = styled.Pressable<StyleProps>(({ theme, $variant, $isFull }) => ({
   minHeight: theme.size.button,
   paddingHorizontal: theme.space[6],
   flexDirection: 'row',
@@ -26,15 +25,11 @@ export const Button = styled.Pressable<StyleProps>(({ theme, $variant, $isFull, 
   alignSelf: $isFull ? 'stretch' : 'auto',
   borderRadius: theme.radius.full,
   backgroundColor: palette(theme, $variant).bg,
-  opacity: $isDisabled ? 0.4 : 1,
 }))
 
-export const GlassPress = styled.Pressable<{ $isFull: boolean; $isDisabled: boolean }>(
-  ({ $isFull, $isDisabled }) => ({
-    alignSelf: $isFull ? 'stretch' : 'auto',
-    opacity: $isDisabled ? 0.4 : 1,
-  }),
-)
+export const GlassPress = styled.Pressable<{ $isFull: boolean }>(({ $isFull }) => ({
+  alignSelf: $isFull ? 'stretch' : 'auto',
+}))
 
 export const GlassFill = styled(Glass)(({ theme }) => ({
   minHeight: theme.size.button,

@@ -2,25 +2,13 @@
 const light = {
   blue: '#007AFF',
   green: '#34C759',
-  orange: '#FF9500',
   red: '#FF3B30',
-  pink: '#FF2D55',
-  purple: '#AF52DE',
-  indigo: '#5856D6',
-  teal: '#30B0C7',
-  yellow: '#FFCC00',
 }
 
 const dark: typeof light = {
   blue: '#0A84FF',
   green: '#30D158',
-  orange: '#FF9F0A',
   red: '#FF453A',
-  pink: '#FF375F',
-  purple: '#BF5AF2',
-  indigo: '#5E5CE6',
-  teal: '#40C8E0',
-  yellow: '#FFD60A',
 }
 
 const palette = {
@@ -45,11 +33,10 @@ export const lightColor = {
     gold: palette.brandGold,
   },
   accent: {
-    ...light,
+    green: light.green,
   },
   status: {
     danger: light.red,
-    success: light.green,
   },
   bg: {
     base: palette.white,
@@ -64,7 +51,6 @@ export const lightColor = {
     primary: palette.black,
     secondary: label(0.6),
     tertiary: label(0.3),
-    faint: label(0.18),
     inverse: palette.white,
   },
   border: {
@@ -83,11 +69,10 @@ export const darkColor: typeof lightColor = {
     gold: palette.brandGold,
   },
   accent: {
-    ...dark,
+    green: dark.green,
   },
   status: {
     danger: dark.red,
-    success: dark.green,
   },
   bg: {
     base: palette.black,
@@ -102,7 +87,6 @@ export const darkColor: typeof lightColor = {
     primary: palette.white,
     secondary: labelDark(0.6),
     tertiary: labelDark(0.3),
-    faint: labelDark(0.18),
     inverse: palette.white,
   },
   border: {

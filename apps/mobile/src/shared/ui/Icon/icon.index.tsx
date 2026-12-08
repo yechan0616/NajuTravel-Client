@@ -1,12 +1,9 @@
 import { SymbolView, type SFSymbol, type SymbolWeight } from 'expo-symbols'
 import {
   Calendar,
-  CaretDown,
   CaretLeft,
   CaretRight,
-  CaretUp,
   CheckCircle,
-  ForkKnife,
   MapPin,
   QrCode,
   SealCheck,
@@ -18,10 +15,7 @@ import {
 const FALLBACKS: Partial<Record<SFSymbol, React.ComponentType<IconProps>>> = {
   'chevron.right': CaretRight,
   'chevron.left': CaretLeft,
-  'chevron.down': CaretDown,
-  'chevron.up': CaretUp,
   calendar: Calendar,
-  'fork.knife': ForkKnife,
   'mappin.and.ellipse': MapPin,
   'qrcode.viewfinder': QrCode,
   'checkmark.seal.fill': SealCheck,

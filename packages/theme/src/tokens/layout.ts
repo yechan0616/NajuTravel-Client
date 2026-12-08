@@ -16,7 +16,6 @@ export const space = {
 export const radius = {
   sm: 4,
   md: 8,
-  tile: 7,
   thumbnail: 10,
   media: 12,
   lg: 16,
@@ -26,8 +25,6 @@ export const radius = {
 
 export const size = {
   touch: 44,
-  tabBar: 58,
-  divider: 10,
   avatar: {
     sm: 32,
     md: 40,
@@ -36,13 +33,10 @@ export const size = {
   },
   button: 50,
   row: 44,
-  iconTile: 30,
   dateTile: 44,
   calendarDay: 40,
   thumbnail: 56,
   shelf: { width: 136, height: 180 },
-  progress: 6,
-  fab: 60,
   readable: 520,
   contentMax: 1040,
   adminSidebar: 240,
@@ -51,12 +45,4 @@ export const size = {
 
 export const breakpoint = {
   wide: 600,
-} as const
-
-export const zIndex = {
-  base: 0,
-  fab: 10,
-  header: 20,
-  overlay: 30,
-  modal: 40,
 } as const
