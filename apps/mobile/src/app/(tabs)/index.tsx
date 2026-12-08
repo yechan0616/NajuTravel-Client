@@ -1,30 +1,25 @@
 import { BannerCarousel } from 'features/banners'
 import { WeeklyEvents } from 'features/events'
 import { ProfileGreeting } from 'features/profile'
-import { RemainingStamps, StampProgress } from 'features/stamps'
+import { StampShelf } from 'features/stamps'
 import { Columns } from 'shared/ui/Columns/columns.index'
 import { Screen } from 'shared/ui/Screen/screen.index'
 import { Section } from 'shared/ui/Section/section.index'
 
 export default function HomeScreen() {
   return (
-    <Screen>
+    <Screen background='base'>
       <ProfileGreeting />
       <Columns
         start={
           <>
-            <StampProgress />
             <Section>
               <BannerCarousel />
             </Section>
+            <StampShelf />
           </>
         }
-        end={
-          <>
-            <WeeklyEvents />
-            <RemainingStamps />
-          </>
-        }
+        end={<WeeklyEvents />}
       />
     </Screen>
   )

@@ -12,11 +12,11 @@ export const Pane = styled.View({
 
 export const Card = styled.View(({ theme }) => ({
   gap: theme.space[1],
-  marginHorizontal: theme.space[4],
+  marginHorizontal: theme.space[3],
   marginBottom: theme.space[6],
-  padding: theme.space[3],
-  borderRadius: theme.radius.group,
-  backgroundColor: theme.color.bg.elevated,
+  paddingBottom: theme.space[3],
+  borderBottomWidth: 0.5,
+  borderBottomColor: theme.color.separator,
 }))
 
 export const MonthHeader = styled.View(({ theme }) => ({

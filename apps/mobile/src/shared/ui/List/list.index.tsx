@@ -9,14 +9,15 @@ import * as S from './list.styled'
 type ListSectionProps = {
   header?: string
   footer?: string
+  isPlain?: boolean
   children: React.ReactNode
 }
 
-// Inset grouped list, the layout of Settings and most first-party iOS screens.
-export function ListSection({ header, footer, children }: ListSectionProps) {
+// Inset grouped list (Settings); plain drops the box for content screens on a white background.
+export function ListSection({ header, footer, isPlain = false, children }: ListSectionProps) {
   const rows = Children.toArray(children).filter(isValidElement)
   return (
-    <S.Section>
+    <S.Section $isPlain={isPlain}>
       {header && (
         <S.Header>
           <Text variant='footnote' tone='secondary' accessibilityRole='header'>
@@ -24,7 +25,7 @@ export function ListSection({ header, footer, children }: ListSectionProps) {
           </Text>
         </S.Header>
       )}
-      <S.Group>
+      <S.Group $isPlain={isPlain}>
         {rows.map((row, index) => (
           <Fragment key={row.key ?? index}>
             {index > 0 && <S.Separator />}
@@ -109,21 +110,5 @@ export function ListRow({
         />
       )}
     </S.Row>
-  )
-}
-
-type IconTileProps = {
-  name: React.ComponentProps<typeof Icon>['name']
-  color: string
-}
-
-const TILE_ICON = 17
-
-export function IconTile({ name, color }: IconTileProps) {
-  const theme = useTheme()
-  return (
-    <S.Tile $color={color}>
-      <Icon name={name} size={TILE_ICON} color={theme.color.text.inverse} weight='semibold' />
-    </S.Tile>
   )
 }

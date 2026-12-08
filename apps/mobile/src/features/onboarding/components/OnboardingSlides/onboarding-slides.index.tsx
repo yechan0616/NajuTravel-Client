@@ -9,10 +9,10 @@ import { useOnboarding } from '../OnboardingProvider/onboarding-provider.index'
 
 import * as S from './onboarding-slides.styled'
 
-const ICONS: IconName[] = ['calendar', 'fork.knife', 'seal.fill']
+const ICONS: IconName[] = ['calendar', 'qrcode.viewfinder']
 const ICON_SIZE = 34
 
-// The "What's New" welcome sheet of first-party apps: title, feature rows, one button.
+// A single welcome screen listing only what the app actually does.
 export function OnboardingSlides() {
   const theme = useTheme()
   const { complete } = useOnboarding()

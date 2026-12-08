@@ -7,7 +7,7 @@ export const Wrapper = styled.View(({ theme }) => ({
   gap: theme.space[3],
   paddingHorizontal: theme.space[5],
   paddingTop: theme.space[2],
-  paddingBottom: theme.space[4],
+  paddingBottom: theme.space[5],
 }))
 
 export const Text = styled.View({

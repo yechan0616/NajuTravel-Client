@@ -1,7 +1,7 @@
 export const profileMessages = {
   title: '마이',
   changePhoto: '사진 편집',
-  nickname: '이름',
+  account: '계정',
   editNickname: '이름 수정',
   nicknamePlaceholder: '닉네임 (1~20자)',
   save: '저장',

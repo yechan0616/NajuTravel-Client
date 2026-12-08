@@ -1,6 +1,3 @@
-import { useTheme } from '@emotion/react'
-
-import { Icon } from 'shared/ui/Icon/icon.index'
 import { Text } from 'shared/ui/Text/text.index'
 
 import { authMessages } from '../../lib/messages'
@@ -8,27 +5,30 @@ import { AppleSignInButton } from '../AppleSignInButton/apple-sign-in-button.ind
 
 import * as S from './sign-in-screen.styled'
 
-const APP_ICON_SYMBOL = 44
-
+// The original NAJU wordmark and two-colour tagline, kept as the brand moment of the app.
 export function SignInScreen() {
-  const theme = useTheme()
-
   return (
     <S.Wrapper edges={['top', 'bottom', 'left', 'right']}>
       <S.Intro>
-        <S.AppIcon>
-          <Icon name='seal.fill' size={APP_ICON_SYMBOL} color={theme.color.text.inverse} />
-        </S.AppIcon>
-        <Text variant='largeTitle' isCentered accessibilityRole='header'>
-          {authMessages.title}
+        <Text variant='headline' tone='brand' weight='bold'>
+          {authMessages.brand}
         </Text>
-        <Text variant='body' tone='secondary' isCentered>
-          {authMessages.subtitle}
-        </Text>
+        <S.Tagline>
+          <Text variant='largeTitle'>
+            {authMessages.titleLead}
+            <Text variant='largeTitle' tone='teal'>
+              {authMessages.titleAccent}
+            </Text>
+          </Text>
+          <Text variant='title2' weight='regular'>
+            <Text variant='title2' weight='regular' tone='gold'>
+              {authMessages.subtitleAccent}
+            </Text>
+            {authMessages.subtitleTail}
+          </Text>
+        </S.Tagline>
       </S.Intro>
-      <S.Bottom>
-        <AppleSignInButton />
-      </S.Bottom>
+      <AppleSignInButton />
     </S.Wrapper>
   )
 }

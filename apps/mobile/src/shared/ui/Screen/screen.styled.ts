@@ -1,10 +1,15 @@
 import styled from '@emotion/native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
-export const Wrapper = styled(SafeAreaView)(({ theme }) => ({
-  flex: 1,
-  backgroundColor: theme.color.bg.grouped,
-}))
+// grouped: settings-like lists on gray; base: content screens on plain white/black.
+export type ScreenBackground = 'grouped' | 'base'
+
+export const Wrapper = styled(SafeAreaView)<{ $background: ScreenBackground }>(
+  ({ theme, $background }) => ({
+    flex: 1,
+    backgroundColor: theme.color.bg[$background],
+  }),
+)
 
 export const Scroll = styled.ScrollView({
   flex: 1,

@@ -1,13 +1,12 @@
 import { useTheme } from '@emotion/react'
 
 import { Icon } from 'shared/ui/Icon/icon.index'
-import { IconTile, ListRow, ListSection } from 'shared/ui/List/list.index'
+import { ListRow, ListSection } from 'shared/ui/List/list.index'
 import { Empty, Failure, Loading } from 'shared/ui/StateView/state-view.index'
+import { Thumbnail } from 'shared/ui/Thumbnail/thumbnail.index'
 
 import { useMyStamps, useStamps } from '../../api/stamp-queries'
 import { stampMessages } from '../../lib/messages'
-
-import * as S from './category-stamps.styled'
 
 const BADGE_ICON = 22
 
@@ -33,13 +32,7 @@ export function CategoryStamps({ category }: { category: string }) {
             title={stamp.name}
             subtitle={stamp.address}
             note={stamp.description}
-            leading={
-              stamp.image ? (
-                <S.Photo source={{ uri: stamp.image.url }} contentFit='cover' />
-              ) : (
-                <IconTile name='mappin.and.ellipse' color={theme.color.accent.orange} />
-              )
-            }
+            leading={<Thumbnail url={stamp.image?.url} size={theme.size.thumbnail} />}
             trailing={
               isCollected ? (
                 <Icon

@@ -1,7 +1,8 @@
 import { useTheme } from '@emotion/react'
 
-import { IconTile, ListRow, ListSection } from 'shared/ui/List/list.index'
+import { ListRow, ListSection } from 'shared/ui/List/list.index'
 import { Failure, Loading } from 'shared/ui/StateView/state-view.index'
+import { Thumbnail } from 'shared/ui/Thumbnail/thumbnail.index'
 
 import { useMyStamps } from '../../api/stamp-queries'
 import { stampMessages } from '../../lib/messages'
@@ -25,8 +26,9 @@ export function MyStampList() {
         <ListRow
           key={record.stamp.id}
           title={record.stamp.name}
+          subtitle={record.stamp.address}
           detail={collectedDate.format(new Date(record.collectedAt))}
-          leading={<IconTile name='checkmark.seal.fill' color={theme.color.accent.green} />}
+          leading={<Thumbnail url={record.stamp.image?.url} size={theme.size.avatar.md} />}
         />
       ))}
     </ListSection>

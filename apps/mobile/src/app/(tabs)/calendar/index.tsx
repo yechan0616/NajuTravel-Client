@@ -3,7 +3,7 @@ import { Screen } from 'shared/ui/Screen/screen.index'
 
 export default function CalendarScreen() {
   return (
-    <Screen>
+    <Screen background='base'>
       <EventCalendar />
     </Screen>
   )

@@ -128,7 +128,7 @@ export function EventCalendar() {
       </S.Pane>
 
       <S.Pane>
-        <ListSection header={formatLongDate(selected)}>
+        <ListSection header={formatLongDate(selected)} isPlain>
           {events.isPending && <Loading />}
           {events.isError && <Failure error={events.error} onRetry={() => events.refetch()} />}
           {events.isSuccess && selectedEvents.length === 0 && (

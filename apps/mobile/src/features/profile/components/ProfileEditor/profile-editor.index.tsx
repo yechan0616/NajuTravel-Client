@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { ApiError } from 'shared/api/client'
 import { problemMessage } from 'shared/lib/messages'
 import { Avatar } from 'shared/ui/Avatar/avatar.index'
-import { ListSection } from 'shared/ui/List/list.index'
+import { ListRow, ListSection } from 'shared/ui/List/list.index'
 import { Failure, Loading } from 'shared/ui/StateView/state-view.index'
 import { Text } from 'shared/ui/Text/text.index'
 
@@ -19,7 +19,7 @@ const NICKNAME_MAX = 20
 const errorText = (error: Error | null) =>
   error ? problemMessage(error instanceof ApiError ? error.code : 'INTERNAL_ERROR') : null
 
-// Contacts-style header plus an always-editable name field that saves when editing ends.
+// Photo on top, then the account rows; the name field saves when editing ends.
 export function ProfileEditor() {
   const me = useMe()
   const rename = useRename()
@@ -65,19 +65,9 @@ export function ProfileEditor() {
             {profileMessages.changePhoto}
           </Text>
         </S.AvatarButton>
-        <S.Name>
-          <Text variant='title2' isCentered>
-            {me.data.nickname}
-          </Text>
-          {me.data.email && (
-            <Text variant='subheadline' tone='secondary' isCentered>
-              {me.data.email}
-            </Text>
-          )}
-        </S.Name>
       </S.Header>
 
-      <ListSection header={profileMessages.nickname} footer={message ?? undefined}>
+      <ListSection header={profileMessages.account} footer={message ?? undefined}>
         <S.Field>
           <S.Input
             value={draft ?? me.data.nickname}
@@ -91,6 +81,7 @@ export function ProfileEditor() {
             accessibilityLabel={profileMessages.editNickname}
           />
         </S.Field>
+        {me.data.email ? <ListRow title={me.data.email} tone='secondary' /> : null}
       </ListSection>
     </>
   )

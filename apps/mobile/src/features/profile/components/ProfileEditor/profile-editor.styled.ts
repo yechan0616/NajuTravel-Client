@@ -13,11 +13,6 @@ export const AvatarButton = styled.Pressable(({ theme }) => ({
   gap: theme.space[2],
 }))
 
-export const Name = styled.View(({ theme }) => ({
-  alignItems: 'center',
-  gap: theme.space[1],
-}))
-
 export const Field = styled.View(({ theme }) => ({
   minHeight: theme.size.row + theme.space[2],
   justifyContent: 'center',
