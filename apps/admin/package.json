@@ -1,0 +1,40 @@
+{
+  "name": "@naju/admin",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.22.3",
+      "onFail": "download"
+    }
+  },
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@naju/api-types": "workspace:*",
+    "@naju/theme": "workspace:*",
+    "next": "~16.4.6",
+    "react": "~19.2.9",
+    "react-dom": "~19.2.9",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@naju/eslint-config": "workspace:*",
+    "@naju/typescript-config": "workspace:*",
+    "@types/node": "^24.10.0",
+    "@types/react": "~19.2.14",
+    "@types/react-dom": "~19.2.3",
+    "eslint": "^9.39.2",
+    "typescript": "~6.0.3"
+  }
+}

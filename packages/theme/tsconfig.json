@@ -1,0 +1,4 @@
+{
+  "extends": "@naju/typescript-config/library.json",
+  "include": ["src"]
+}

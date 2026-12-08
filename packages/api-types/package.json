@@ -1,0 +1,21 @@
+{
+  "name": "@naju/api-types",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "generate": "openapi-typescript http://localhost:8080/v3/api-docs -o src/schema.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@naju/eslint-config": "workspace:*",
+    "@naju/typescript-config": "workspace:*",
+    "eslint": "^9.39.2",
+    "openapi-typescript": "^7.13.0",
+    "typescript": "~6.0.3"
+  }
+}

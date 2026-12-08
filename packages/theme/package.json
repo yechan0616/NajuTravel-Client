@@ -1,0 +1,19 @@
+{
+  "name": "@naju/theme",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@naju/eslint-config": "workspace:*",
+    "@naju/typescript-config": "workspace:*",
+    "eslint": "^9.39.2",
+    "typescript": "~6.0.3"
+  }
+}
