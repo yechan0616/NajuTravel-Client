@@ -1,67 +1,49 @@
-# NajuTravel-client
+[English](#english) | [한국어](#korean)
 
-나주 여행 앱의 클라이언트입니다. 행사 일정을 보고, 명소에 있는 QR을 찍어 스탬프를 모읍니다.
-[The-Toast-Dev/naju_client](https://github.com/The-Toast-Dev/naju_client)(PWA)를 Expo 앱 + 관리자 웹 + Spring Boot 서버로 다시 만든 개인 프로젝트입니다.
+<a id="english"></a>
 
-- 서버: [NajuTravel-server](https://github.com/yechan0616/NajuTravel-server)
-- 콘텐츠(행사, 스탬프 장소, 배너)는 하드코딩하지 않고 관리자 웹에서 넣습니다.
+# NajuTravel
 
-## 화면
+A travel app for Naju — check local events and collect stamps by scanning QR codes at landmarks.
 
-### 앱 (iOS, Expo Go)
+## About
 
-| 화면    | 내용                                                            |
-| ------- | --------------------------------------------------------------- |
-| 홈      | 배너, 명소 사진 선반(안 간 곳 먼저, 모은 곳 배지), 이번 주 일정 |
-| 캘린더  | 월 달력(일정 있는 날 점), 선택한 날 일정                        |
-| 스탬프  | 카테고리 → 장소 목록, 모은 장소 표시                            |
-| QR 스캔 | 탭 바의 별도 탭. 탭이 보일 때만 카메라를 켭니다                 |
-| 마이    | 프로필 사진·이름 수정, 내 스탬프, 로그아웃·회원 탈퇴            |
+NajuTravel helps visitors to Naju find out what's on and explore the city through a QR stamp tour. It consists of an iOS app (Expo) and an admin web app for managing content, backed by a Spring Boot API ([NajuTravel-server](https://github.com/yechan0616/NajuTravel-server)). It is a personal remake of [The-Toast-Dev/naju_client](https://github.com/The-Toast-Dev/naju_client).
 
-### 관리자 웹 (Next.js)
+## Key Features
 
-행사, 스탬프 카테고리, 스탬프(QR 발급·재발급, 인쇄, PNG 내려받기), 배너를 관리합니다.
+- **Home** — Banners, a shelf of landmark photos (unvisited places first), and this week's events.
+  > Screenshot: TODO
+- **Event Calendar** — Monthly calendar with marked event days and the schedule for the selected date.
+  > Screenshot: TODO
+- **QR Stamp Tour** — Browse stamp places by category and scan the QR code on site to collect a stamp.
+  > Screenshot: TODO
+- **Sign in with Apple & Profile** — Sign in with Apple, edit your photo and name, and see the stamps you've collected.
+  > Screenshot: TODO
+- **Admin Web** — Manage events, stamp categories, stamps (issue, reissue, and print QR codes), and banners.
+  > Screenshot: TODO
 
-## 구현하면서 신경 쓴 것
+---
 
-- **iOS 26 Liquid Glass** — 유리 효과는 탭 바·헤더·떠 있는 버튼 같은 컨트롤 층에만 씁니다(Apple HIG). 네이티브 탭(`expo-router/native-tabs`)과 SF Symbols, 큰 제목 헤더를 쓰고, Liquid Glass가 없는 환경에서는 반투명 배경으로 대신합니다.
-- **애플 기본 앱 같은 화면** — iOS 시스템 색(라이트/다크)과 Dynamic Type 크기, 인셋 그룹 목록. 장식 아이콘 대신 실제 장소 사진을 앞에 둡니다.
-- **적응형 레이아웃** — 기기 종류가 아니라 창 너비(600pt)를 기준으로 홈·캘린더·마이를 2열로 바꿉니다. 접는 폰처럼 실행 중에 너비가 바뀌어도 다시 그립니다.
-- **애플 로그인** — 앱이 nonce를 만들어 SHA-256 값만 애플에 넘기고, 서버가 identity token의 서명·iss·aud·exp·nonce를 검증합니다. 세션 토큰은 `expo-secure-store`에만 둡니다.
-- **API 타입 공유** — 서버 OpenAPI 명세에서 `@naju/api-types`를 생성해 앱과 관리자 웹이 같이 씁니다. 응답 타입을 손으로 만들지 않습니다.
-- **관리자 웹** — Server Actions로 폼을 처리하고 세션은 HttpOnly 쿠키에 둡니다. 서버 오류가 나도 입력한 값이 지워지지 않게 폼을 다룹니다.
-- **디자인 토큰** — 색·간격·글자 크기는 `@naju/theme` 한 곳에서 관리하고, 앱(`@emotion/native`)과 웹(`@emotion/styled`)이 같이 씁니다.
+<a id="korean"></a>
 
-## 기술 스택
+# NajuTravel
 
-|             |                                                                                                                     |
-| ----------- | ------------------------------------------------------------------------------------------------------------------- |
-| 모노레포    | pnpm 10, Turborepo, TypeScript, ESLint, Prettier                                                                    |
-| 앱          | Expo SDK 58 (React Native 0.88, React 19.3), Expo Router, TanStack Query 5, Emotion, expo-glass-effect, expo-camera |
-| 관리자 웹   | Next.js 16 (App Router, Server Actions), React 19.2, Emotion                                                        |
-| 공용 패키지 | `@naju/theme`(디자인 토큰), `@naju/api-types`(OpenAPI 생성 타입)                                                    |
+나주의 행사 일정을 확인하고, 명소에 있는 QR을 찍어 스탬프를 모으는 여행 앱입니다.
 
-```
-apps/
-  mobile/   Expo 앱 — app(라우트) / features(도메인별) / shared(공용)
-  admin/    관리자 웹 — 같은 구조
-packages/
-  theme/      디자인 토큰 (라이트·다크)
-  api-types/  서버 OpenAPI → TypeScript 타입
-```
+## 소개
 
-## 실행
+나주를 찾는 여행자가 지금 열리는 행사를 확인하고, QR 스탬프 투어로 도시를 둘러볼 수 있게 만든 앱입니다. iOS 앱(Expo)과 콘텐츠를 관리하는 관리자 웹으로 이루어져 있고, Spring Boot API 서버([NajuTravel-server](https://github.com/yechan0616/NajuTravel-server))와 연동됩니다. [The-Toast-Dev/naju_client](https://github.com/The-Toast-Dev/naju_client)를 다시 만든 개인 프로젝트입니다.
 
-pnpm만 있으면 됩니다. Node는 pnpm이 맞는 버전(`devEngines`)을 받아 씁니다.
-서버가 `http://localhost:8080`에 떠 있어야 합니다.
+## 주요 기능
 
-```bash
-pnpm install
-cp apps/admin/.env.example apps/admin/.env.local
-cp apps/mobile/.env.example apps/mobile/.env.local
-pnpm dev                              # 관리자 웹(:3000) + Expo Metro
-pnpm --filter @naju/mobile start      # 앱만
-pnpm lint && pnpm typecheck
-```
-
-앱은 iPhone의 Expo Go(또는 시뮬레이터)로 엽니다. 애플 로그인은 iOS에서만 됩니다.
+- **홈** — 배너, 명소 사진 목록(아직 안 간 곳 먼저), 이번 주 행사를 한 화면에서 봅니다.
+  > 스크린샷: TODO
+- **행사 캘린더** — 행사가 있는 날이 표시된 월 달력에서 날짜를 고르면 그날 일정을 보여줍니다.
+  > 스크린샷: TODO
+- **QR 스탬프 투어** — 카테고리별로 스탬프 장소를 살펴보고, 현장의 QR을 찍어 스탬프를 모읍니다.
+  > 스크린샷: TODO
+- **애플 로그인 · 프로필** — 애플 계정으로 로그인하고, 프로필 사진과 이름을 바꾸고, 모은 스탬프를 확인합니다.
+  > 스크린샷: TODO
+- **관리자 웹** — 행사, 스탬프 카테고리, 스탬프(QR 발급·재발급·인쇄), 배너를 관리합니다.
+  > 스크린샷: TODO
